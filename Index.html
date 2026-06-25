@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darajani Elite Academy | Elite Sports Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           GLOBAL RESET & ROOT VARIABLES (Brand Colors)
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #CC0000;
+            --primary-red-dark: #990000;
+            --primary-black: #0A0A0A;
+            --primary-black-light: #1A1A1A;
+            --primary-white: #FFFFFF;
+            --primary-green: #00A850;
+            --primary-green-dark: #078C4A;
+            --gray-light: #F5F5F5;
+            --gray-mid: #888888;
+            --font-heading: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.8);
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--primary-black);
+            color: var(--primary-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a { color: var(--primary-white); text-decoration: none; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================================
+           TYPOGRAPHY
+           ============================================================ */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--primary-red);
+            color: var(--primary-white);
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 4px 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .section-title .highlight-red { color: var(--primary-red); }
+        .section-title .highlight-green { color: var(--primary-green); }
+
+        .section-sub {
+            font-size: 1.1rem;
+            color: var(--gray-mid);
+            max-width: 700px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* ============================================================
+           HEADER / NAVIGATION
+           ============================================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--primary-red);
+            padding: 12px 0;
+            transition: var(--transition-smooth);
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            color: var(--primary-white);
+            border: 2px solid var(--primary-green);
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.2rem;
+            line-height: 1.2;
+        }
+        .logo-text span { color: var(--primary-red); }
+        .logo-text small {
+            display: block;
+            font-size: 0.55rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--gray-mid);
+            font-family: var(--font-body);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: var(--primary-red);
+            color: var(--primary-white);
+        }
+
+        .nav-cta {
+            background: var(--primary-green);
+            color: var(--primary-black) !important;
+            font-weight: 700;
+        }
+        .nav-cta:hover {
+            background: var(--primary-white) !important;
+            color: var(--primary-black) !important;
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--primary-white);
+            border-radius: 2px;
+            transition: var(--transition-smooth);
+        }
+
+        /* ============================================================
+           HERO SECTION
+           ============================================================ */
+        #home {
+            padding: 140px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(204,0,0,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(0,168,80,0.08) 0%, transparent 50%),
+                var(--primary-black);
+            border-bottom: 4px solid var(--primary-red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(204,0,0,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(204, 0, 0, 0.2);
+            border: 1px solid var(--primary-red);
+            padding: 6px 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 30px;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .hero-title .line1 { display: block; }
+        .hero-title .line2 { display: block; color: var(--primary-red); }
+        .hero-title .line3 { display: block; color: var(--primary-green); font-size: 0.6em; }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--gray-mid);
+            max-width: 550px;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: var(--primary-white);
+        }
+        .btn-primary:hover {
+            background: var(--primary-white);
+            color: var(--primary-black);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(204,0,0,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-white);
+            color: var(--primary-white);
+        }
+        .btn-outline:hover {
+            background: var(--primary-white);
+            color: var(--primary-black);
+            transform: translateY(-3px);
+        }
+
+        .btn-green {
+            background: var(--primary-green);
+            color: var(--primary-black);
+        }
+        .btn-green:hover {
+            background: var(--primary-white);
+            color: var(--primary-black);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,168,80,0.3);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 32px;
+        }
+        .hero-stat h3 {
+            font-size: 2rem;
+            color: var(--primary-red);
+            font-family: var(--font-heading);
+        }
+        .hero-stat p {
+            font-size: 0.8rem;
+            color: var(--gray-mid);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(204,0,0,0.3);
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 20%;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-green));
+            border-radius: 4px;
+        }
+
+        .hero-card .quote {
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+        .hero-card .quote span { color: var(--primary-red); }
+        .hero-card .attribution {
+            color: var(--gray-mid);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 12px;
+        }
+
+        /* ============================================================
+           SECTION BASE
+           ============================================================ */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        section:nth-child(even) {
+            background: var(--primary-black-light);
+        }
+
+        /* ============================================================
+           ABOUT
+           ============================================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-list {
+            margin-top: 20px;
+        }
+        .about-list li {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 14px;
+            font-weight: 300;
+        }
+        .about-list li strong {
+            color: var(--primary-red);
+            font-weight: 700;
+            min-width: 100px;
+        }
+
+        .about-highlight {
+            background: rgba(204,0,0,0.08);
+            border-left: 4px solid var(--primary-green);
+            padding: 24px;
+            border-radius: 4px;
+            margin-top: 24px;
+        }
+        .about-highlight p {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--gray-light);
+        }
+
+        /* ============================================================
+           BIG 5 PILLARS
+           ============================================================ */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .pillar-card {
+            background: var(--primary-black-light);
+            border-radius: 12px;
+            padding: 32px 24px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-red);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        .pillar-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .pillar-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--primary-red);
+        }
+        .pillar-card p {
+            color: var(--gray-mid);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+        .pillar-card .pillar-tag {
+            display: inline-block;
+            background: var(--primary-green);
+            color: var(--primary-black);
+            font-weight: 700;
+            font-size: 0.65rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        /* ============================================================
+           PATHWAY (Timeline)
+           ============================================================ */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 30px;
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-red), var(--primary-green));
+        }
+
+        .timeline-item {
+            padding: 20px 30px;
+            border-left: 3px solid transparent;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 28px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            border: 3px solid var(--primary-black);
+            box-shadow: 0 0 0 4px var(--primary-red);
+        }
+        .timeline-item:nth-child(2)::before { background: var(--primary-green); box-shadow: 0 0 0 4px var(--primary-green); }
+        .timeline-item:nth-child(3)::before { background: var(--primary-red); box-shadow: 0 0 0 4px var(--primary-red); }
+        .timeline-item:nth-child(4)::before { background: var(--primary-green); box-shadow: 0 0 0 4px var(--primary-green); }
+        .timeline-item:nth-child(5)::before { background: var(--primary-red); box-shadow: 0 0 0 4px var(--primary-red); }
+        .timeline-item:nth-child(6)::before { background: var(--primary-green); box-shadow: 0 0 0 4px var(--primary-green); }
+
+        .timeline-item h3 { font-size: 1.3rem; color: var(--primary-white); }
+        .timeline-item h3 span { color: var(--primary-red); }
+        .timeline-item p { color: var(--gray-mid); font-weight: 300; }
+
+        /* ============================================================
+           PARTNERSHIPS (Tiers)
+           ============================================================ */
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .tier-card {
+            background: var(--primary-black-light);
+            border-radius: 12px;
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: var(--transition-smooth);
+        }
+        .tier-card:hover { border-color: var(--primary-green); transform: scale(1.02); }
+        .tier-card .tier-name { font-family: var(--font-heading); font-size: 1.6rem; color: var(--primary-red); }
+        .tier-card .tier-price { font-size: 1.8rem; font-weight: 700; margin: 8px 0; }
+        .tier-card ul { text-align: left; margin-top: 12px; }
+        .tier-card ul li { padding: 4px 0; font-size: 0.85rem; color: var(--gray-mid); }
+        .tier-card ul li::before { content: '✓'; color: var(--primary-green); margin-right: 8px; }
+
+        /* ============================================================
+           ADMISSIONS / FORM
+           ============================================================ */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            color: var(--gray-mid);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--primary-black-light);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: var(--primary-white);
+            font-family: var(--font-body);
+            transition: var(--transition-smooth);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(204,0,0,0.2);
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+
+        .admission-info {
+            background: rgba(204,0,0,0.06);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(204,0,0,0.2);
+        }
+        .admission-info h3 { color: var(--primary-red); margin-bottom: 12px; }
+        .admission-info p { color: var(--gray-mid); font-weight: 300; }
+        .admission-info ul li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+
+        /* ============================================================
+           FAQ (Accordion)
+           ============================================================ */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: var(--primary-black-light);
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 18px 24px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+            font-size: 1rem;
+        }
+        .faq-question:hover { background: rgba(204,0,0,0.05); }
+        .faq-question .arrow { transition: var(--transition-smooth); }
+        .faq-item.active .faq-question .arrow { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 24px;
+            color: var(--gray-mid);
+            font-weight: 300;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 24px 24px;
+        }
+
+        /* ============================================================
+           PORTAL DASHBOARD (Mock UI)
+           ============================================================ */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .portal-card {
+            background: var(--primary-black-light);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .portal-card h3 {
+            font-size: 1rem;
+            color: var(--gray-mid);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 8px;
+        }
+        .portal-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .portal-stat .label { color: var(--gray-mid); font-size: 0.85rem; }
+        .portal-stat .value { font-weight: 700; }
+        .portal-stat .value.good { color: var(--primary-green); }
+        .portal-stat .value.warn { color: var(--primary-red); }
+
+        .portal-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .portal-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            border: 3px solid var(--primary-green);
+        }
+
+        /* ============================================================
+           CONTACT
+           ============================================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-details p {
+            margin-bottom: 12px;
+            color: var(--gray-mid);
+        }
+        .contact-details strong { color: var(--primary-white); }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        footer {
+            background: var(--primary-black);
+            padding: 40px 0 24px;
+            border-top: 2px solid var(--primary-red);
+            text-align: center;
+        }
+        footer .brand {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        footer .brand span { color: var(--primary-red); }
+        footer .tagline {
+            color: var(--gray-mid);
+            font-size: 0.9rem;
+            margin: 8px 0 20px;
+        }
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        footer .footer-links a {
+            font-size: 0.8rem;
+            color: var(--gray-mid);
+            transition: var(--transition-smooth);
+        }
+        footer .footer-links a:hover { color: var(--primary-red); }
+        footer .copy {
+            font-size: 0.75rem;
+            color: #444;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding-top: 20px;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-desc { margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .about-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .portal-grid { grid-template-columns: 1fr; }
+            .hero-visual { order: -1; }
+            .hero-card { max-width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-black);
+                flex-direction: column;
+                padding: 20px;
+                gap: 4px;
+                display: none;
+                border-bottom: 2px solid var(--primary-red);
+            }
+            nav.open { display: flex; }
+            nav a { width: 100%; text-align: center; padding: 12px; }
+            .menu-toggle { display: flex; }
+            .hero-stats { grid-template-columns: 1fr 1fr; }
+            .tiers-grid { grid-template-columns: 1fr 1fr; }
+            .pillars-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats { grid-template-columns: 1fr; }
+            .tiers-grid { grid-template-columns: 1fr; }
+            .logo-text { font-size: 0.9rem; }
+            .logo-icon { width: 36px; height: 36px; font-size: 1rem; }
+        }
+
+        /* ============================================================
+           UTILITY: Fade-in animation on scroll
+           ============================================================ */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+HEADER
+============================================================ -->
+<header>
+    <div class="container">
+        <div class="logo">
+            <div class="logo-icon">DE</div>
+            <div class="logo-text">
+                DARAJANI <span>ELITE</span>
+                <small>Est. April 2026</small>
+            </div>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="mainNav">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#pillars">Big 5</a>
+            <a href="#pathway">Pathway</a>
+            <a href="#partners">Partners</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#portal">Portal</a>
+            <a href="#contact">Contact</a>
+            <a href="#admissions" class="nav-cta">Join Now</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ============================================================
+HERO
+============================================================ -->
+<section id="home">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">🏆 Founded April 2026</div>
+                <h1 class="hero-title">
+                    <span class="line1">BUILDING ELITE</span>
+                    <span class="line2">ATHLETES, SCHOLARS</span>
+                    <span class="line3">& LEADERS OF THE FUTURE</span>
+                </h1>
+                <p class="hero-desc">
+                    Darajani Elite Academy is a professional youth development institution — a sub-branch of 
+                    <strong style="color:var(--primary-white);">Darajani Sports Academy</strong> — dedicated to 
+                    identifying, nurturing, and developing exceptional football talent while building disciplined 
+                    scholars and responsible leaders.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#admissions" class="btn btn-primary">Apply Now</a>
+                    <a href="#pillars" class="btn btn-outline">Our System</a>
+                    <a href="#partners" class="btn btn-green">Sponsor Us</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat"><h3>2026</h3><p>Founded</p></div>
+                    <div class="hero-stat"><h3>5</h3><p>Elite Pillars</p></div>
+                    <div class="hero-stat"><h3>🏅</h3><p>PAS Kenya Centre</p></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <p class="quote">“We don’t just train players — <br><span>we build disciplined leaders</span> with purpose.”</p>
+                    <p class="attribution">— Darajani Elite Academy Philosophy</p>
+                    <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;">
+                        <span style="background:var(--primary-red);padding:2px 12px;border-radius:20px;font-size:0.7rem;font-weight:700;">RED</span>
+                        <span style="background:var(--primary-black);padding:2px 12px;border-radius:20px;font-size:0.7rem;font-weight:700;border:1px solid #333;">BLACK</span>
+                        <span style="background:var(--primary-white);color:var(--primary-black);padding:2px 12px;border-radius:20px;font-size:0.7rem;font-weight:700;">WHITE</span>
+                        <span style="background:var(--primary-green);color:var(--primary-black);padding:2px 12px;border-radius:20px;font-size:0.7rem;font-weight:700;">GREEN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+ABOUT
+============================================================ -->
+<section id="about" class="fade-section">
+    <div class="container">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">Our Story & <span class="highlight-red">Philosophy</span></h2>
+        <div class="about-grid">
+            <div>
+                <p style="color:var(--gray-mid);font-weight:300;margin-bottom:16px;">
+                    <strong style="color:var(--primary-white);">Darajani Elite Academy</strong> was founded in <strong>April 2026</strong> 
+                    as the elite sub-branch of <strong style="color:var(--primary-white);">Darajani Sports Academy</strong>. 
+                    We were born from a single conviction: <em style="color:var(--primary-red);">talent is universal, but opportunity is not.</em>
+                </p>
+                <p style="color:var(--gray-mid);font-weight:300;margin-bottom:24px;">
+                    We operate a structured high-performance system that integrates elite football training, 
+                    academic excellence, leadership formation, and scholarship access — all recognised through 
+                    the <strong style="color:var(--primary-green);">Presidential Award Scheme Kenya</strong>.
+                </p>
+                <ul class="about-list">
+                    <li><strong>Mission:</strong> To provide a structured elite development system that nurtures talent, builds character, and opens global opportunities.</li>
+                    <li><strong>Vision:</strong> To develop globally competitive leaders who transform communities through sport, education, and service.</li>
+                </ul>
+                <div class="about-highlight">
+                    <p>“We believe talent is everywhere, but opportunity is not. Our academy exists to change that.”</p>
+                </div>
+            </div>
+            <div>
+                <div style="background:var(--primary-black-light);padding:30px;border-radius:12px;border:1px solid rgba(204,0,0,0.2);">
+                    <h3 style="color:var(--primary-red);font-family:var(--font-heading);">The DEA Code</h3>
+                    <ul style="margin-top:12px;">
+                        <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);"><strong>Discipline</strong> – Do what is right, even when no one is watching.</li>
+                        <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);"><strong>Excellence</strong> – Pursue the highest standard in sport, study, and character.</li>
+                        <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);"><strong>Integrity</strong> – Be honest, transparent, and accountable.</li>
+                        <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);"><strong>Service</strong> – Lead by serving others and the community.</li>
+                        <li style="padding:8px 0;"><strong>Resilience</strong> – Rise stronger from every setback.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+BIG 5 PILLARS
+============================================================ -->
+<section id="pillars" class="fade-section" style="background:var(--primary-black-light);">
+    <div class="container">
+        <span class="section-tag">Our System</span>
+        <h2 class="section-title">The <span class="highlight-red">Big 5</span> Elite Development System</h2>
+        <p class="section-sub">Five integrated pillars that shape every learner’s journey — from the pitch to the classroom to the community.</p>
+
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <span class="icon">🧠</span>
+                <h3>1. Academic Excellence</h3>
+                <p>Structured learning, ICT literacy, career guidance, and daily study routines to produce intelligent, focused scholars.</p>
+                <span class="pillar-tag">Intellectual Foundation</span>
+            </div>
+            <div class="pillar-card">
+                <span class="icon">⚽</span>
+                <h3>2. Sports Performance</h3>
+                <p>Professional coaching, tactical training, fitness conditioning, match intelligence, and a clear progression pathway to pro football.</p>
+                <span class="pillar-tag">Elite Football</span>
+            </div>
+            <div class="pillar-card">
+                <span class="icon">✝️</span>
+                <h3>3. Character & Leadership</h3>
+                <p>Values-based mentoring, public speaking, emotional intelligence, and community service to build morally grounded leaders.</p>
+                <span class="pillar-tag">Identity Core</span>
+            </div>
+            <div class="pillar-card">
+                <span class="icon">🎓</span>
+                <h3>4. Scholarships & Opportunity</h3>
+                <p>Sports, academic, need-based, and leadership scholarships — ensuring no talent is wasted due to financial limitation.</p>
+                <span class="pillar-tag">Equity System</span>
+            </div>
+            <div class="pillar-card">
+                <span class="icon">🛡️</span>
+                <h3>5. Welfare & PAS</h3>
+                <p>Nutrition, mental health, injury care, safeguarding, and the Presidential Award Scheme for nationally recognised leadership.</p>
+                <span class="pillar-tag">Sustainability</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+PATHWAY
+============================================================ -->
+<section id="pathway" class="fade-section">
+    <div class="container">
+        <span class="section-tag">Progression</span>
+        <h2 class="section-title">Player <span class="highlight-red">Development</span> Pathway</h2>
+        <p class="section-sub">From raw talent to professional opportunity — every player follows a structured, measurable journey.</p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>🔍 <span>Scouting & Identification</span></h3>
+                <p>Community talent searches, school partnerships, and open trial days. Initial assessment: technical ability, athletic potential, and attitude.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>📋 <span>Admission & Onboarding</span></h3>
+                <p>Scholarship or fee-paying enrollment. Baseline testing (academic, fitness, psychological). Kit issue and mentorship pairing.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>🏋️ <span>Development Phase (12–24 months)</span></h3>
+                <p>Daily training + academic studies. Regular matches and internal competitions. Quarterly progress reviews with parents and coaches.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>⚡ <span>Elite Phase (12–18 months)</span></h3>
+                <p>Advanced tactical work, exposure to higher-level opposition, leadership responsibilities, and PAS participation.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>🚀 <span>Transition Phase (6–12 months)</span></h3>
+                <p>Professional trials, club placement support (local or international), and academic continuation planning (university or dual career).</p>
+            </div>
+            <div class="timeline-item">
+                <h3>🎓 <span>Alumni Network</span></h3>
+                <p>Lifelong connection to the academy. Mentorship opportunities for current players. Career tracking and continued support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+PARTNERSHIPS
+============================================================ -->
+<section id="partners" class="fade-section" style="background:var(--primary-black-light);">
+    <div class="container">
+        <span class="section-tag">Sponsorship</span>
+        <h2 class="section-title">Partnership <span class="highlight-red">Tiers</span></h2>
+        <p class="section-sub">Darajani Elite Academy is a high-return social investment. Join us in building champions on and off the pitch.</p>
+
+        <div class="tiers-grid">
+            <div class="tier-card">
+                <div class="tier-name">Gold</div>
+                <div class="tier-price">KES 2M+</div>
+                <ul>
+                    <li>Naming rights to a pillar</li>
+                    <li>Logo on all kits & website</li>
+                    <li>Annual impact report with branding</li>
+                    <li>Direct alumni access for CSR</li>
+                </ul>
+            </div>
+            <div class="tier-card">
+                <div class="tier-name">Silver</div>
+                <div class="tier-price">KES 1M–2M</div>
+                <ul>
+                    <li>Logo on website & select kits</li>
+                    <li>Quarterly progress updates</li>
+                    <li>Invitation to academy events</li>
+                </ul>
+            </div>
+            <div class="tier-card">
+                <div class="tier-name">Bronze</div>
+                <div class="tier-price">KES 250K–1M</div>
+                <ul>
+                    <li>Logo on website</li>
+                    <li>Thank-you plaque</li>
+                    <li>Social media shout-outs</li>
+                </ul>
+            </div>
+            <div class="tier-card">
+                <div class="tier-name">In-Kind</div>
+                <div class="tier-price">Goods / Services</div>
+                <ul>
+                    <li>Kits, meals, transport, medical</li>
+                    <li>Recognition on Supporters' Wall</li>
+                    <li>Social media acknowledgements</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align:center;margin-top:40px;">
+            <a href="#contact" class="btn btn-primary">Become a Partner</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+ADMISSIONS
+============================================================ -->
+<section id="admissions" class="fade-section">
+    <div class="container">
+        <span class="section-tag">Join Us</span>
+        <h2 class="section-title">Apply to <span class="highlight-red">Darajani Elite</span></h2>
+        <p class="section-sub">Open trials held twice per year (January & July). Rolling applications accepted for review.</p>
+
+        <div class="form-grid">
+            <div>
+                <form id="admissionForm" onsubmit="alert('Thank you for applying! A recruitment officer will contact you within 48 hours. (This is a demo — backend not yet connected.)'); return false;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="e.g. John Ochieng" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Current School & Grade</label>
+                        <input type="text" placeholder="e.g. St. Mary's School, Grade 8">
+                    </div>
+                    <div class="form-group">
+                        <label>Football Experience</label>
+                        <input type="text" placeholder="e.g. 2 years, school team">
+                    </div>
+                    <div class="form-group">
+                        <label>Guardian / Parent Contact</label>
+                        <input type="tel" placeholder="Phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Optional: Upload a 1-min video (link)</label>
+                        <input type="url" placeholder="YouTube / Google Drive link">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Submit Application</button>
+                </form>
+            </div>
+            <div class="admission-info">
+                <h3>📋 What Happens Next?</h3>
+                <ul>
+                    <li><strong>Step 1:</strong> Application review (within 5 days)</li>
+                    <li><strong>Step 2:</strong> Invitation to trial & fitness assessment</li>
+                    <li><strong>Step 3:</strong> Academic placement test & interview</li>
+                    <li><strong>Step 4:</strong> Character & discipline reference check</li>
+                    <li><strong>Step 5:</strong> Offer letter & on-boarding</li>
+                </ul>
+                <p style="margin-top:20px;color:var(--gray-light);">
+                    <strong style="color:var(--primary-green);">Scholarships available</strong> — sports, academic, need-based, and leadership.
+                </p>
+                <p style="margin-top:12px;font-size:0.9rem;color:var(--gray-mid);">
+                    📧 recruitment@darajanielite.academy
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+PORTAL (MOCK DASHBOARD)
+============================================================ -->
+<section id="portal" class="fade-section" style="background:var(--primary-black-light);">
+    <div class="container">
+        <span class="section-tag">Player Portal</span>
+        <h2 class="section-title">Your <span class="highlight-red">Progress</span> Dashboard</h2>
+        <p class="section-sub">This is a <strong>front-end demo</strong> showing what each scholar will see. Data is dummy — ready to connect to your live database.</p>
+
+        <div class="portal-profile">
+            <div class="portal-avatar">JM</div>
+            <div>
+                <h3 style="font-family:var(--font-heading);font-size:1.8rem;">James Mwangi</h3>
+                <p style="color:var(--gray-mid);">U17 Elite Squad • Scholar ID: DEA-2026-004</p>
+                <span style="background:var(--primary-green);color:var(--primary-black);padding:2px 14px;border-radius:20px;font-size:0.75rem;font-weight:700;">Active</span>
+            </div>
+        </div>
+
+        <div class="portal-grid">
+            <div class="portal-card">
+                <h3>📊 Academic Performance</h3>
+                <div class="portal-stat"><span class="label">Mathematics</span><span class="value good">B+</span></div>
+                <div class="portal-stat"><span class="label">English</span><span class="value good">A-</span></div>
+                <div class="portal-stat"><span class="label">Science</span><span class="value">B</span></div>
+                <div class="portal-stat"><span class="label">Kiswahili</span><span class="value good">A</span></div>
+                <div class="portal-stat"><span class="label">Overall Grade</span><span class="value good">B+</span></div>
+            </div>
+            <div class="portal-card">
+                <h3>⚽ Fitness & Performance</h3>
+                <div class="portal-stat"><span class="label">Beep Test (Level)</span><span class="value good">11.4</span></div>
+                <div class="portal-stat"><span class="label">40m Sprint (sec)</span><span class="value good">5.2</span></div>
+                <div class="portal-stat"><span class="label">Goals (Season)</span><span class="value good">7</span></div>
+                <div class="portal-stat"><span class="label">Assists</span><span class="value good">5</span></div>
+                <div class="portal-stat"><span class="label">Attendance (%)</span><span class="value good">96%</span></div>
+            </div>
+            <div class="portal-card" style="grid-column:1 / -1;">
+                <h3>📝 Coach's Comment</h3>
+                <p style="color:var(--gray-light);font-style:italic;font-weight:300;">
+                    “James has shown remarkable improvement in tactical awareness and decision-making under pressure. 
+                    His leadership on the pitch is growing. Maintain the academic focus — he's on track for a Gold PAS award.”
+                </p>
+                <p style="color:var(--gray-mid);font-size:0.8rem;margin-top:8px;">— Coach Otieno, 24 June 2026</p>
+            </div>
+        </div>
+
+        <div style="margin-top:30px;padding:20px;background:rgba(204,0,0,0.08);border-radius:8px;border-left:4px solid var(--primary-green);">
+            <p style="font-size:0.85rem;color:var(--gray-mid);">
+                <strong style="color:var(--primary-white);">🔧 Developer Note:</strong> This portal is static HTML/CSS. 
+                To make it live, connect to a backend (PHP/Node/Python) and database (MySQL/PostgreSQL). 
+                A full SQL schema blueprint is available upon request.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+FAQ
+============================================================ -->
+<section id="faq" class="fade-section">
+    <div class="container">
+        <span class="section-tag">Questions</span>
+        <h2 class="section-title">Frequently Asked <span class="highlight-red">Questions</span></h2>
+
+        <div class="faq-list">
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is this a boarding or day academy?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">We offer both. Boarding is available for out-of-town scholars. Day scholars attend training and study sessions on a scheduled basis.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do you accept girls?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">Yes. Darajani Elite Academy is fully co-educational. We have a dedicated girls' football programme and leadership track.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What curriculum do you follow?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">We support learners in the Kenyan CBC and 8-4-4 systems, with options for IGCSE upon request and availability.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can international students apply?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">Yes. We welcome international applicants. Visa and boarding arrangements can be discussed.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I report a welfare concern?</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">Contact our Safeguarding Officer confidentially via welfare@darajanielite.academy.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+CONTACT
+============================================================ -->
+<section id="contact" class="fade-section" style="background:var(--primary-black-light);">
+    <div class="container">
+        <span class="section-tag">Reach Us</span>
+        <h2 class="section-title">Get in <span class="highlight-red">Touch</span></h2>
+
+        <div class="contact-grid">
+            <div class="contact-details">
+                <p><strong>📍 Address</strong><br>Darajani Elite Academy<br>[Street Name], [Estate/Area], Nairobi, Kenya</p>
+                <p><strong>📞 Phone</strong><br>General: +254 XXX XXX XXX<br>Recruitment: +254 XXX XXX XXX</p>
+                <p><strong>📧 Email</strong><br>General: info@darajanielite.academy<br>Recruitment: recruitment@darajanielite.academy<br>Partnerships: partnerships@darajanielite.academy<br>Welfare: welfare@darajanielite.academy</p>
+                <p><strong>🌐 Social</strong><br>Instagram: @darajanieliteacademy<br>Twitter/X: @DarajaniElite<br>Facebook: Darajani Elite Academy Official</p>
+                <p><strong>🕘 Office Hours</strong><br>Mon–Fri: 8:00 AM – 6:00 PM<br>Sat: 9:00 AM – 1:00 PM (training days)</p>
+            </div>
+            <div>
+                <form onsubmit="alert('Thank you! Your message has been sent. (Demo — backend pending.)'); return false;">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select>
+                            <option>General Enquiry</option>
+                            <option>Recruitment / Trials</option>
+                            <option>Sponsorship / Partnership</option>
+                            <option>Welfare / Safeguarding</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Tell us how we can help..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+FOOTER
+============================================================ -->
+<footer>
+    <div class="container">
+        <div class="brand">DARAJANI <span>ELITE</span> ACADEMY</div>
+        <p class="tagline">Elite Sports Development • Education • Leadership • Opportunity</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#pillars">Big 5</a>
+            <a href="#pathway">Pathway</a>
+            <a href="#partners">Partners</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#portal">Portal</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p class="copy">
+            &copy; 2026 Darajani Elite Academy — A Sub-Branch of Darajani Sports Academy. 
+            <br><strong style="color:var(--primary-red);">Discipline Builds Talent. Opportunity Builds Future. Leadership Builds Legacy.</strong>
+        </p>
+    </div>
+</footer>
+
+<!-- ============================================================
+JAVASCRIPT
+============================================================ -->
+<script>
+    // -------- Mobile Menu Toggle --------
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+        mainNav.classList.toggle('open');
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll('#mainNav a').forEach(link => {
+        link.addEventListener('click', () => {
+            mainNav.classList.remove('open');
+        });
+    });
+
+    // -------- Active Nav Link on Scroll --------
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('#mainNav a:not(.nav-cta)');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // -------- FAQ Accordion --------
+    function toggleFAQ(element) {
+        const item = element.closest('.faq-item');
+        const isActive = item.classList.contains('active');
+
+        // Close all others (optional: comment out for single-open)
+        // document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+        if (isActive) {
+            item.classList.remove('active');
+        } else {
+            item.classList.add('active');
+        }
+    }
+
+    // -------- Scroll Fade-in Animation (Intersection Observer) --------
+    const fadeElements = document.querySelectorAll('.fade-section');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // -------- Database Blueprint (Console Log) --------
+    console.log('========================================');
+    console.log('📊 DARAJANI ELITE ACADEMY - DB SCHEMA');
+    console.log('========================================');
+    console.log(`
+    TABLES:
+    1. players (id, full_name, dob, gender, guardian_contact, school, grade, admission_date, squad, scholarship_type, active)
+    2. academic_records (id, player_id, subject, grade, term, year)
+    3. fitness_tests (id, player_id, test_date, beep_test_level, sprint_40m, vertical_jump, body_fat)
+    4. match_stats (id, player_id, match_date, goals, assists, passes_completed, duels_won, minutes_played)
+    5. coach_comments (id, player_id, comment, date, coach_name)
+    6. attendance (id, player_id, session_date, session_type, status)
+    7. pas_records (id, player_id, award_level, bronze_date, silver_date, gold_date, status)
+    8. users (id, username, password_hash, role, player_id)
+    `);
+    console.log('🔧 To connect: Replace dummy data in .portal-stat with API calls.');
+    console.log('========================================');
+</script>
+
+</body>
+</html>
